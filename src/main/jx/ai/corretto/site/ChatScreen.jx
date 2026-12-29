@@ -1,0 +1,21 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class ChatScreen {
+    public record Props(boolean it) {}
+    public static View render(Props props) {
+        boolean it=props.it();
+        return <><div className="s-head"><b>{it ? "# ordini" : "# orders"}</b><span className="s-quiet">{it ? "Negozio · 3 persone" : "Shop · 3 people"}</span></div>
+            <div className="s-talk">
+                <div className="s-message"><span className="s-face">A</span><div><b>Anna</b><time>09:12</time><p>{it ? "Tre clienti chiedono i loro ordini in un foglio di calcolo." : "Three customers asked for their orders in a spreadsheet."}</p></div></div>
+                <div className="s-message"><span className="s-face two">M</span><div><b>Marco</b><time>09:15</time><p>{it ? "Basta un CSV con data, prodotti e totale. Rispettando i filtri della pagina." : "A CSV with date, products and total is enough. It should respect the page filters."}</p></div></div>
+                <div className="s-message"><span className="s-face moka"><Icon name="cup" /></span><div><b>Moka</b><time>09:16</time><p>{it ? "Propongo questa card, con quattro criteri." : "I suggest this card, with four criteria."}</p>
+                    <div className="s-offer"><span className="s-key">SH-21</span><b>{it ? "Esportare gli ordini in CSV" : "Export orders to CSV"}</b>
+                        <span className="s-check"><Icon name="check" />{it ? "Stessi filtri della pagina" : "Same filters as the page"}</span><span className="s-check"><Icon name="check" />{it ? "Accenti leggibili in Excel" : "Accents readable in Excel"}</span>
+                        <span className="s-actions"><span className="s-button">{it ? "Autorizza esecuzione" : "Authorize the work"}</span><span className="s-tab on">{it ? "Modifica" : "Edit"}</span></span></div></div></div>
+                <div className="s-field">{it ? "Scrivi in # ordini" : "Write in # orders"}</div>
+            </div></>;
+    }
+}

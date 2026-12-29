@@ -1,0 +1,21 @@
+package ai.corretto.site;
+
+import java.util.*;
+import jx.*;
+
+/** A few themes at hand. The dialog has them all. */
+@Component
+public final class Swatches {
+    private static final List<String> FEW=List.of("light","dark","classic","dracula","nord","catppuccin-latte","gruvbox-dark-medium","rose-pine-dawn","tokyo-night","vscode-solarized-light","rainglow-coffee");
+    public record Props(Copy copy, String theme, java.util.function.Consumer<String> keep, Runnable all) {}
+    public static View render(Props props) {
+        var copy=props.copy();
+        var shown=new ArrayList<Themes.Theme>();
+        for (String id:FEW) Themes.ALL.stream().filter(t -> t.id().equals(id)).forEach(shown::add);
+        shown.add(1,new Themes.Theme("corretto",copy.themeOwn(),false));
+        return <>
+            <div className="themes few" role="radiogroup" aria-label={copy.dialogTitle()}>{shown.stream().map(t -> <ThemeCard key={t.id()} theme={t} group="few" chosen={t.id().equals(props.theme())} choose={() -> props.keep().accept(t.id())} />).toList()}</div>
+            <p className="actions"><button type="button" onClick={e -> props.all().run()}>{copy.allThemes()}</button><small>{copy.themeKept()}</small></p>
+        </>;
+    }
+}

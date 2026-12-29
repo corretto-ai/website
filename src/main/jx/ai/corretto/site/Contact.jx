@@ -1,0 +1,16 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class Contact {
+    public record Props(Copy copy) {}
+    public static View render(Props props) {
+        var copy=props.copy();
+        State<String> said=Hooks.useState("");
+        return <section className="line contact" id="contact"><h2>{copy.contactTitle()}</h2><p className="lead">{copy.contactText()}</p>
+            <p className="address"><a href={"mailto:"+Page.EMAIL+"?subject="+copy.subject().replace(" ","%20")}>{Page.EMAIL}</a></p>
+            <p className="actions"><button type="button" onClick={e -> Dom.copy(Page.EMAIL,done -> said.set(done ? copy.copied() : copy.copyFailed()))}>{copy.copyAddress()}</button><span role="status">{said.value()}</span></p>
+        </section>;
+    }
+}

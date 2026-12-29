@@ -1,0 +1,12 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class Missing {
+    public static View render() {
+        return <article className="line prose"><h1>This page does not exist</h1>
+            <p>The address may be wrong, or the page may have moved. <a href="/">Go to the home page</a>.</p>
+            <p lang="it">Questa pagina non esiste. <a href="/it/">Vai alla pagina iniziale</a>.</p></article>;
+    }
+}

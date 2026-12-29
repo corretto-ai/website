@@ -1,0 +1,19 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class MetricsScreen {
+    public record Props(boolean it) {}
+    public static View render(Props props) {
+        boolean it=props.it();
+        return <><div className="s-head"><b>{it ? "Metriche" : "Metrics"}</b><span className="s-tab on">{it ? "Negozio" : "Shop"}</span><span className="s-tab">{it ? "Ultime 6 settimane" : "Last 6 weeks"}</span><span className="s-tab on s-last">CSV</span></div>
+            <div className="s-page"><div className="s-numbers"><div><span>{it ? "Da fare" : "To do"}</span><b>3</b></div><div><span>{it ? "In corso" : "In progress"}</span><b>2</b></div><div><span>{it ? "Da verificare" : "To verify"}</span><b>1</b></div></div>
+                <div className="s-chart"><div className="s-chart-top"><b>{it ? "Lavoro rimasto" : "Remaining work"}</b><span className="s-quiet">{it ? "Card, per settimana" : "Cards, by week"}</span></div>
+                    <svg viewBox="0 0 600 190"><path className="grid" d="M34 20H590M34 90H590M34 160H590" /><path className="area" d="M40 32 130 44 220 60 310 60 400 92 490 134V160H40z" /><path className="left" d="M40 32 130 44 220 60 310 60 400 92 490 134" />
+                        <circle cx={490} cy={134} r={5} /><text x={478} y={122}>6</text><text x={8} y={24}>32</text><text x={8} y={94}>16</text><text x={14} y={164}>0</text>
+                        <text x={36} y={184}>{it ? "Sett. 1" : "Week 1"}</text><text x={466} y={184}>{it ? "Oggi" : "Today"}</text></svg></div>
+                <div className="s-row"><span className="s-key">SH-17</span><span className="s-title">{it ? "Accedere con un link via email" : "Sign in with an email link"}</span><span className="s-quiet">{it ? "1 h 10 min di lavoro" : "1 h 10 min of work"}</span></div>
+            </div></>;
+    }
+}

@@ -1,0 +1,31 @@
+package ai.corretto.site;
+
+import java.util.*;
+import jx.*;
+
+/** A screen of the new interface, drawn with the colours of the chosen theme and in the language of the page. */
+@Component
+public final class Screen {
+    public record Props(String part, boolean italian, String alt) {}
+    public static View render(Props props) {
+        boolean it=props.italian();
+        String part=props.part();
+        String on=part.equals("board") ? "projects" : part;
+        var places=List.of(new String[]{"chat","chat","Chat","Chat"},new String[]{"projects","board","Projects","Progetti"},new String[]{"agents","agent","Agents","Agenti"},
+            new String[]{"review","check","Review","Revisione"},new String[]{"metrics","chart","Metrics","Metriche"});
+        return <div className={"screen "+part} role="img" aria-label={props.alt()}><div className="screen-in" aria-hidden="true">
+            <div className="s-side"><div className="s-team"><span className="s-logo">C</span>Studio</div>
+                <div className="s-nav"><span><Icon name="inbox" />{it ? "In arrivo" : "Inbox"}<em>2</em></span>{places.stream().map(p -> <span key={p[0]} className={p[0].equals(on) ? "on" : ""}><Icon name={p[1]} />{it ? p[3] : p[2]}</span>).toList()}</div>
+                <small>{it ? "Progetti" : "Projects"}</small>
+                <div className="s-nav"><span><i className="hue one" />{it ? "Negozio" : "Shop"}</span><span><i className="hue two" />{it ? "App mobile" : "Mobile app"}</span><span><i className="hue three" />{it ? "Sito" : "Website"}</span></div></div>
+            <div className="s-panel">{switch (part) {
+                case "board" -> <BoardScreen it={it} />;
+                case "projects" -> <ProjectScreen it={it} />;
+                case "chat" -> <ChatScreen it={it} />;
+                case "agents" -> <AgentsScreen it={it} />;
+                case "review" -> <ReviewScreen it={it} />;
+                default -> <MetricsScreen it={it} />;
+            }}</div>
+        </div></div>;
+    }
+}

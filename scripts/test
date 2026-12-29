@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Checks the site that scripts/build left in dist/.
+source "$(dirname "$0")/env"
+./mvnw -q -B -ntp surefire:test "$@"

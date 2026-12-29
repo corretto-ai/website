@@ -1,0 +1,38 @@
+package ai.corretto.site;
+
+import java.util.*;
+import jx.*;
+
+/** Choosing a card previews the theme on the whole page. Only Apply keeps it. */
+@Component
+public final class ThemeDialog {
+    public record Props(Copy copy, String kept, java.util.function.Consumer<String> keep, Runnable close) {}
+    public static View render(Props props) {
+        var copy=props.copy();
+        State<String> term=Hooks.useState("");
+        State<String> tone=Hooks.useState("");
+        State<String> chosen=Hooks.useState(props.kept());
+        Hooks.useEffect(() -> Dom.trap("theme-dialog")::run,Dependencies.none());
+        String look=term.value().strip().toLowerCase();
+        var found=new ArrayList<Themes.Theme>();
+        if (tone.value().isEmpty() && copy.themeOwn().toLowerCase().contains(look)) found.add(new Themes.Theme("corretto",copy.themeOwn(),false));
+        for (var t:Themes.ALL) {
+            if (t.name().toLowerCase().contains(look) && (tone.value().isEmpty() || t.dark()==tone.value().equals("dark"))) found.add(t);
+        }
+        java.util.function.Consumer<String> preview=id -> { chosen.set(id); Dom.theme(id); };
+        Runnable cancel=() -> { Dom.theme(props.kept()); props.close().run(); };
+        return <div className="veil" onMouseDown={e -> { if (e.target()==e.currentTarget()) cancel.run(); }}>
+            <div className="dialog" role="dialog" aria-modal="true" aria-label={copy.dialogTitle()} id="theme-dialog" onKeyDown={e -> { if (e.key().equals("Escape")) { e.stopPropagation(); cancel.run(); } }}>
+                <header><h2>{copy.dialogTitle()}</h2><button type="button" className="palette" aria-label={copy.close()} onClick={e -> cancel.run()}><Icon name="close" /></button></header>
+                <form onSubmit={e -> { e.preventDefault(); props.keep().accept(chosen.value()); props.close().run(); }}>
+                    <div className="filters"><input aria-label={copy.search()} placeholder={copy.search()} value={term.value()} onChange={e -> term.set(e.targetValue())} />
+                        <select aria-label={copy.tone()} value={tone.value()} onChange={e -> tone.set(e.targetValue())}><option value="">{copy.toneAll()}</option><option value="light">{copy.toneLight()}</option><option value="dark">{copy.toneDark()}</option></select>
+                        <button type="button" disabled={found.isEmpty()} onClick={e -> { String id=found.get(new Random().nextInt(found.size())).id(); preview.accept(id); Dom.reveal("all-"+id); }}>{copy.random()}</button></div>
+                    <div className="themes" role="radiogroup" aria-label={copy.dialogTitle()}>{found.stream().map(t -> <ThemeCard key={t.id()} theme={t} group="all" chosen={t.id().equals(chosen.value())} choose={() -> preview.accept(t.id())} />).toList()}</div>
+                    {found.isEmpty() ? <p role="status">{copy.none()}</p> : null}
+                    <div className="dialog-end"><small role="status">{found.size()+" "+copy.count()}</small><span><button type="button" onClick={e -> cancel.run()}>{copy.cancel()}</button><button type="submit" className="primary">{copy.apply()}</button></span></div>
+                </form>
+            </div>
+        </div>;
+    }
+}

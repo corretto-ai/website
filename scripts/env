@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# The JX artifacts are not published. They come from the Maven cache of the Corretto application.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export PATH="/opt/homebrew/opt/node@26/bin:$PATH"
+export CACHE="${CORRETTO_CACHE:-$PWD/../corretto-ai/.local/cache}"
+export npm_config_cache="$CACHE/npm"
+export MAVEN_OPTS="-Xmx1152m -Dmaven.repo.local=$CACHE/maven -Djava.awt.headless=true"
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+browser="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+if [ -x "$browser" ]; then export CHROMIUM="${CHROMIUM:-$browser}"; fi

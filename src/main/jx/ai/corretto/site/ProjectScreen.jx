@@ -1,0 +1,24 @@
+package ai.corretto.site;
+
+import java.util.*;
+import jx.*;
+
+@Component
+public final class ProjectScreen {
+    public record Props(boolean it) {}
+    private record Row(String key, String title, String goal, String who) {}
+    private record Group(String state, String title, List<Row> rows) {}
+    public static View render(Props props) {
+        boolean it=props.it();
+        String orders=it ? "Ordini" : "Orders", trust=it ? "Pagamenti" : "Payments";
+        var groups=List.of(
+            new Group("review",it ? "Da verificare" : "To verify",List.of(new Row("SH-19",it ? "Avvisare quando un pagamento non riesce" : "Tell people when a payment fails",trust,"agent"))),
+            new Group("active",it ? "In corso" : "In progress",List.of(new Row("SH-21",it ? "Esportare gli ordini in CSV" : "Export orders to CSV",orders,"agent"),new Row("SH-22",it ? "Pagina ordini più veloce da telefono" : "Faster orders page on phones",orders,"agent"))),
+            new Group("open",it ? "Da fare" : "To do",List.of(new Row("SH-24",it ? "Ricordare il carrello lasciato a metà" : "Remember an abandoned basket",trust,"A"),new Row("SH-27",it ? "Filtrare gli ordini per data" : "Filter orders by date",orders,""),new Row("SH-28",it ? "Note di rilascio della versione 1.4" : "Release notes for version 1.4",orders,"M"))));
+        return <><div className="s-head"><b>{it ? "Negozio" : "Shop"}</b><span className="s-tab">Board</span><span className="s-tab on">{it ? "Elenco" : "List"}</span><span className="s-tab">Roadmap</span></div>
+            <div className="s-split"><div>{groups.stream().map(g -> <div key={g.state()} className={"s-group "+g.state()}><div className="s-group-top"><i className="dot" /><b>{g.title()}</b><span>{g.rows().size()}</span></div>
+                {g.rows().stream().map(r -> <div key={r.key()} className="s-row"><span className="s-key">{r.key()}</span><span className="s-title">{r.title()}</span><span className="s-tag">{r.goal()}</span>{r.who().isEmpty() ? null : r.who().equals("agent") ? <span className="s-face agent"><Icon name="agent" /></span> : <span className="s-face">{r.who()}</span>}</div>).toList()}</div>).toList()}</div>
+                <div className="s-aside"><small>{it ? "Obiettivi" : "Goals"}</small><div className="s-goal"><b>{orders}</b><span>{it ? "6 di 9" : "6 of 9"}</span><progress value="6" max="9" /></div><div className="s-goal"><b>{trust}</b><span>{it ? "2 di 5" : "2 of 5"}</span><progress value="2" max="5" /></div>
+                    <small>{it ? "Repository" : "Repository"}</small><span className="s-line"><Icon name="branch" />shop · main</span></div></div></>;
+    }
+}

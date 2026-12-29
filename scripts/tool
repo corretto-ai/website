@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Runs one of the Java tools in src/test: Publish, Art, Look, Browser.
+source "$(dirname "$0")/env"
+exec java -cp "target/test-classes:target/classes:$(cat target/classpath)" "ai.corretto.site.$@"

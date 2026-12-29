@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Builds the static site into dist/. The logic is in Publish.java.
+source "$(dirname "$0")/env"
+[ -d node_modules ] || npm ci --no-fund --no-audit
+./mvnw -q -B -ntp test-compile org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile=target/classpath
+scripts/tool Publish

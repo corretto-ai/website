@@ -1,0 +1,50 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class Icon {
+    public record Props(String name) {}
+    private static String path(String name) {
+        return switch (name) {
+            case "overview" -> "M2.5 2.5h4.500v5H2.500zM9 2.500h4.500v3H9zM9 8h4.500v5.500H9zM2.500 10h4.500v3.500H2.500z";
+            case "inbox" -> "M2.500 9h3l1 2h3l1-2h3M2.500 9l2-6h7l2 6v4h-11z";
+            case "map" -> "M3 3.500h6M3 8h10M3 12.500h7";
+            case "agent" -> "M4 6h8v6.500H4zM8 6V3.500M6.300 8.800v.9M9.700 8.800v.9M2.300 8.500v2M13.700 8.500v2";
+            case "chart" -> "M3 13V8M8 13V3M13 13V6";
+            case "people" -> "M6 7.500a2.300 2.300 0 1 0 0-4.600 2.300 2.300 0 0 0 0 4.600zM2 13c0-2.200 1.800-3.500 4-3.500s4 1.300 4 3.500M10.500 7.300a2 2 0 0 0 0-4M12 9.700c1.300.5 2 1.700 2 3.300";
+            case "board" -> "M2.500 3h3v10h-3zM6.700 3h3v6.500h-3zM10.800 3h3v8.500h-3z";
+            case "plus" -> "M8 3v10M3 8h10";
+            case "search" -> "M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.700 10.700 14 14";
+            case "close" -> "M4 4l8 8M12 4l-8 8";
+            case "more" -> "M3.500 8h.01M8 8h.01M12.500 8h.01";
+            case "chat" -> "M3 3h10v7.500H7.500L4.500 13v-2.500H3z";
+            case "block" -> "M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12zM4 4l8 8";
+            case "check" -> "M3 8.500 6.500 12 13 4.500";
+            case "branch" -> "M5 5.500v5M5 5.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM5 13.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM11 6.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM11 6.500c0 2.500-6 1.500-6 4";
+            case "link" -> "M6.500 9.500l3-3M7.500 4.500l1-1a2.800 2.800 0 0 1 4 4l-1 1M8.500 11.500l-1 1a2.800 2.800 0 0 1-4-4l1-1";
+            case "menu" -> "M2.500 4h11M2.500 8h11M2.500 12h11";
+            case "down" -> "M4 6l4 4 4-4";
+            case "cup" -> "M3 6h8v4.500a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM11 7.300h1.200a1.500 1.500 0 0 1 0 3H11M5.500 2.500v1.500M8.500 2.500v1.500";
+            case "bolt" -> "M9 2 3.500 9H8l-1 5 5.500-7H8z";
+            case "star" -> "M8 2.500l1.700 3.600 3.800.5-2.800 2.700.7 3.900L8 11.300l-3.400 1.900.7-3.900L2.500 6.600l3.800-.5z";
+            case "leaf" -> "M3 13C3 6.500 7 3 13.500 2.800 13.500 9 10 12 5 11M3 13l5.500-5.500";
+            case "wave" -> "M2 6.500c2-2.500 4-2.500 6 0s4 2.500 6 0M2 10.500c2-2.500 4-2.500 6 0s4 2.500 6 0";
+            case "rocket" -> "M6 10.500 5 9c.5-3.500 3-6 8-6.500-.5 5-3 7.500-6.500 8zM5.500 7H3.200L2 9.300l3-.3M9 10.500v2.300L6.700 14l.3-3M3 13l1.500-1.500";
+            case "hammer" -> "M8.500 3.500 11 2l3 3-1.500 2.500zM9.500 6.500 3.500 12.500M2.800 11.800l1.400 1.400";
+            case "lens" -> "M7 11.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM10.300 10.300l3.200 3.200M5 7h4";
+            case "moon" -> "M12.500 9.500A5.500 5.500 0 0 1 6.500 3a5.500 5.500 0 1 0 6 6.500z";
+            case "terminal" -> "M2.500 3h11v10h-11zM5 6.500l2 1.700-2 1.700M8.500 10h2.500";
+            case "theme" -> "M8 2a6 6 0 1 0 0 12c1.200 0 1.500-.8 1-1.600-.6-1 0-2 1.200-2H12c1.300 0 2-1 2-2.400C14 4.500 11.300 2 8 2zM5 8h.01M6.500 5h.01M10 5h.01";
+            case "lock" -> "M4 7.500h8V13H4zM5.500 7.500V5.500a2.500 2.500 0 0 1 5 0v2";
+            case "back" -> "M9.500 3.500 5 8l4.500 4.500";
+            case "archive" -> "M2.500 3h11v3h-11zM3.500 6v7h9V6M6.500 8.500h3";
+            case "settings" -> "M2.500 5h6M11.500 5h2M10 3.500v3M2.500 11h2M7.500 11h6M6 9.500v3";
+            default -> "M8 8h.01";
+        };
+    }
+    public static View render(Props props) {
+        return <svg className="icon" viewBox="0 0 16 16" aria-hidden="true"><path d={path(props.name())} fill="none" stroke="currentColor"
+            strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" /></svg>;
+    }
+}

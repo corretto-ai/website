@@ -1,0 +1,22 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class App {
+    public record Props(Page page) {}
+    public static View render(Props props) {
+        var page=props.page();
+        State<String> theme=Hooks.useStateLazy(Dom::savedTheme);
+        State<Boolean> choosing=Hooks.useState(false);
+        java.util.function.Consumer<String> keep=id -> { theme.set(id); Dom.theme(id); Dom.keep(id); };
+        return <>
+            <a className="skip" href="#content">{page.copy().skip()}</a>
+            <SiteHeader page={page} themes={() -> choosing.set(true)} />
+            <main id="content">{page.home() ? <Landing page={page} theme={theme.value()} keep={keep} all={() -> choosing.set(true)} />
+                : page.privacy() ? <Privacy copy={page.copy()} /> : <Missing />}</main>
+            <SiteFooter page={page} />
+            {choosing.value() ? <ThemeDialog copy={page.copy()} kept={theme.value()} keep={keep} close={() -> choosing.set(false)} /> : null}
+        </>;
+    }
+}

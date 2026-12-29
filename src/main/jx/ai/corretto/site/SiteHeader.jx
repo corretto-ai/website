@@ -1,0 +1,23 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class SiteHeader {
+    public record Props(Page page, Runnable themes) {}
+    public static View render(Props props) {
+        var page=props.page();
+        var copy=page.copy();
+        String front=page.home() ? "" : page.front().path;
+        return <header className="top"><div className="wide-line">
+            <a className="home" href={page.front().path} aria-label="Corretto"><Brand /></a>
+            <nav aria-label="Corretto"><a href={front+"#how"}>{copy.navHow()}</a><a href={front+"#features"}>{copy.navFeatures()}</a>
+                <a href={front+"#control"}>{copy.navControl()}</a><a href={front+"#questions"}>{copy.navQuestions()}</a></nav>
+            <div className="tools">
+                <a className="language" href={page.other().path} lang={page.italian ? "en" : "it"} hrefLang={page.italian ? "en" : "it"}>{copy.otherLanguage()}</a>
+                <button type="button" className="palette" aria-label={copy.navTheme()} title={copy.navTheme()} onClick={e -> props.themes().run()}><Icon name="theme" /></button>
+                <a className="button contact-link" href={front+"#contact"}>{copy.navContact()}</a>
+            </div>
+        </div></header>;
+    }
+}

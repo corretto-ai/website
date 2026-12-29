@@ -1,0 +1,12 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class Privacy {
+    public record Props(Copy copy) {}
+    public static View render(Props props) {
+        return <article className="line prose"><h1>{props.copy().privacyTitle()}</h1>
+            {props.copy().privacy().stream().map(t -> <section key={t.title()}><h2>{t.title()}</h2><p>{t.text()}</p></section>).toList()}</article>;
+    }
+}

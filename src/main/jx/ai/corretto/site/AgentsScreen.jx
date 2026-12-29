@@ -1,0 +1,22 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class AgentsScreen {
+    public record Props(boolean it) {}
+    public static View render(Props props) {
+        boolean it=props.it();
+        return <><div className="s-head"><b>{it ? "Agenti" : "Agents"}</b><span className="s-quiet">{it ? "Ritmo: automatico" : "Pace: automatic"}</span></div>
+            <div className="s-page">
+                <div className="s-group active"><div className="s-group-top"><i className="dot" /><b>{it ? "Al lavoro" : "At work"}</b><span>2</span></div>
+                    <div className="s-row"><span className="s-face agent"><Icon name="agent" /></span><span className="s-title">{it ? "Esportare gli ordini in CSV" : "Export orders to CSV"}</span><span className="s-quiet">{it ? "Prova i filtri · 12 min" : "Testing the filters · 12 min"}</span><span className="s-tab on">{it ? "Ferma" : "Stop"}</span></div>
+                    <div className="s-row"><span className="s-face agent"><Icon name="agent" /></span><span className="s-title">{it ? "Avvisare quando un pagamento non riesce" : "Tell people when a payment fails"}</span><span className="s-quiet">{it ? "Controlla la consegna · 4 min" : "Checking the delivery · 4 min"}</span><span className="s-tab on">{it ? "Ferma" : "Stop"}</span></div></div>
+                <div className="s-ask"><b>{it ? "Una domanda per te" : "A question for you"}</b><span className="s-key">SH-22</span><p>{it ? "Sul telefono mostro gli ultimi 20 ordini o tutti quelli dell’anno?" : "On phones, should I show the last 20 orders or the whole year?"}</p>
+                    <span className="s-actions"><span className="s-button">{it ? "Gli ultimi 20" : "The last 20"}</span><span className="s-tab on">{it ? "Tutto l’anno" : "The whole year"}</span></span></div>
+                <div className="s-group open"><div className="s-group-top"><i className="dot" /><b>{it ? "In coda" : "In the queue"}</b><span>2</span></div>
+                    <div className="s-row"><span className="s-key">SH-24</span><span className="s-title">{it ? "Ricordare il carrello lasciato a metà" : "Remember an abandoned basket"}</span><span className="s-quiet">{it ? "La prossima" : "Next"}</span></div>
+                    <div className="s-row"><span className="s-key">SH-27</span><span className="s-title">{it ? "Filtrare gli ordini per data" : "Filter orders by date"}</span><span className="s-quiet">{it ? "Aspetta SH-21" : "Waits for SH-21"}</span></div></div>
+            </div></>;
+    }
+}

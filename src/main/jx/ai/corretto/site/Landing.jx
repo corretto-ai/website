@@ -1,0 +1,49 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class Landing {
+    public record Props(Page page, String theme, java.util.function.Consumer<String> keep, Runnable all) {}
+    public static View render(Props props) {
+        var copy=props.page().copy();
+        return <>
+            <section className="hero"><div className="line">
+                <h1>{copy.headline()}</h1>
+                <p className="lead">{copy.lead()}</p>
+                <p className="actions"><a className="button primary" href="#contact">{copy.write()}</a><a className="button plain" href="#how">{copy.seeHow()}</a></p>
+                <p className="stage">{copy.stage()}</p>
+            </div></section>
+            <div className="hero-shot"><Screen part="board" italian={props.page().italian} alt={copy.boardAlt()} /><p className="preview">{copy.preview()}</p></div>
+
+            <section className="line problem"><h2>{copy.problemTitle()}</h2><p className="lead">{copy.problemText()}</p>
+                <div className="three">{copy.problems().stream().map(t -> <div key={t.title()}><h3>{t.title()}</h3><p>{t.text()}</p></div>).toList()}</div></section>
+
+            <section className="band" id="how"><div className="line"><h2>{copy.howTitle()}</h2><p className="lead">{copy.howText()}</p>
+                <ol className="journey">{copy.steps().stream().map(s -> <li key={s.state()} className={s.state()}>
+                    <div className="ticket" aria-hidden="true"><span className="ticket-top"><b>CO-9</b><i>{s.label()}</i></span><span className="ticket-note">{s.note()}</span></div>
+                    <h3>{s.title()}</h3><p>{s.text()}</p></li>).toList()}</ol></div></section>
+
+            <section className="line parts" id="features"><h2>{copy.featuresTitle()}</h2><p className="lead">{copy.featuresText()}</p>
+                {copy.parts().stream().map(p -> <article key={p.name()} className="part" id={p.name()}><div className="part-text"><h3>{p.title()}</h3><p>{p.text()}</p>
+                    <ul>{p.points().stream().map(t -> <li key={t}><Icon name="check" />{t}</li>).toList()}</ul></div>
+                    <Screen part={p.name()} italian={props.page().italian} alt={p.alt()} /></article>).toList()}
+                <p className="preview">{copy.preview()}</p>
+                <div className="also"><h3>{copy.moreTitle()}</h3>{copy.more().stream().map(t -> <div key={t.title()}><h4>{t.title()}</h4><p>{t.text()}</p></div>).toList()}</div></section>
+
+            <section className="dark-band" id="control"><div className="line"><h2>{copy.controlTitle()}</h2><p className="lead">{copy.controlText()}</p>
+                <dl className="walls">{copy.controls().stream().map(t -> <div key={t.title()}><dt>{t.title()}</dt><dd>{t.text()}</dd></div>).toList()}</dl></div></section>
+
+            <section className="line" id="themes"><h2>{copy.themesTitle()}</h2><p className="lead">{copy.themesText()}</p>
+                <Swatches copy={copy} theme={props.theme()} keep={props.keep()} all={props.all()} /></section>
+
+            <section className="band" id="open-source"><div className="line release"><div><h2>{copy.openTitle()}</h2><p className="lead">{copy.openText()}</p></div>
+                <a className="button" href={Page.GITHUB} rel="noopener">{copy.openLink()}</a></div></section>
+
+            <section className="line questions" id="questions"><h2>{copy.questionsTitle()}</h2>
+                <div>{copy.questions().stream().map(q -> <details key={q.title()}><summary>{q.title()}<Icon name="down" /></summary><p>{q.text()}</p></details>).toList()}</div></section>
+
+            <Contact copy={copy} />
+        </>;
+    }
+}

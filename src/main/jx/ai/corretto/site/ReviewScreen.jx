@@ -1,0 +1,22 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class ReviewScreen {
+    public record Props(boolean it) {}
+    public static View render(Props props) {
+        boolean it=props.it();
+        return <><div className="s-head"><span className="s-key">SH-19</span><b>{it ? "Avvisare quando un pagamento non riesce" : "Tell people when a payment fails"}</b></div>
+            <div className="s-split"><div className="s-page">
+                <small>{it ? "Criteri provati insieme a main" : "Criteria proved together with main"}</small>
+                <div className="s-row"><span className="s-ok"><Icon name="check" /></span><span className="s-title">{it ? "Il cliente vede il motivo e può riprovare" : "The customer sees why and can try again"}</span><span className="s-quiet">{it ? "Apri la prova" : "Open the proof"}</span></div>
+                <div className="s-row"><span className="s-ok"><Icon name="check" /></span><span className="s-title">{it ? "Nessun doppio addebito" : "Nobody is charged twice"}</span><span className="s-quiet">{it ? "Apri la prova" : "Open the proof"}</span></div>
+                <div className="s-row"><span className="s-ok"><Icon name="check" /></span><span className="s-title">{it ? "L’ordine resta nel carrello" : "The order stays in the basket"}</span><span className="s-quiet">{it ? "Apri la prova" : "Open the proof"}</span></div>
+                <div className="s-code"><span>{"  if (payment.failed()) {"}</span><span className="cut">{"-   return error();"}</span><span className="add">{"+   basket.keep(order);"}</span><span className="add">{"+   return retry(payment.reason());"}</span><span>{"  }"}</span></div>
+                <span className="s-actions"><span className="s-button">{it ? "Approva e unisci" : "Approve and merge"}</span><span className="s-tab on">{it ? "Rifiuta con un motivo" : "Reject with a reason"}</span></span></div>
+                <div className="s-aside"><small>{it ? "Costruita da" : "Built by"}</small><span className="s-line"><span className="s-face agent"><Icon name="agent" /></span>{it ? "Agente 1" : "Agent 1"}</span>
+                    <small>{it ? "Controllata da" : "Checked by"}</small><span className="s-line"><span className="s-face agent"><Icon name="agent" /></span>{it ? "Agente 2" : "Agent 2"}</span>
+                    <small>{it ? "Decisione" : "Decision"}</small><span className="s-line"><span className="s-face">A</span>{it ? "Aspetta te" : "Waiting for you"}</span></div></div></>;
+    }
+}

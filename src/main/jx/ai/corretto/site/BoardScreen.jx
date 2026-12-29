@@ -1,0 +1,29 @@
+package ai.corretto.site;
+
+import java.util.*;
+import jx.*;
+
+@Component
+public final class BoardScreen {
+    public record Props(boolean it) {}
+    private record Card(String key, String title, String tag, String who, String note) {}
+    private record Lane(String state, String title, List<Card> cards) {}
+    public static View render(Props props) {
+        boolean it=props.it();
+        var lanes=List.of(
+            new Lane("open",it ? "Da fare" : "To do",List.of(new Card("SH-24",it ? "Ricordare il carrello lasciato a metà" : "Remember an abandoned basket","web","A",""),
+                new Card("SH-27",it ? "Filtrare gli ordini per data" : "Filter orders by date",it ? "ordini" : "orders","",it ? "Dopo SH-21" : "After SH-21"),
+                new Card("SH-28",it ? "Note di rilascio della versione 1.4" : "Release notes for version 1.4",it ? "rilascio" : "release","M",""))),
+            new Lane("active",it ? "In corso" : "In progress",List.of(new Card("SH-21",it ? "Esportare gli ordini in CSV" : "Export orders to CSV",it ? "ordini" : "orders","agent",it ? "3 di 4 criteri" : "3 of 4 criteria"),
+                new Card("SH-22",it ? "Pagina ordini più veloce da telefono" : "Faster orders page on phones","mobile","agent",it ? "Lavora nella sua copia" : "Working in its own copy"))),
+            new Lane("review",it ? "Da verificare" : "To verify",List.of(new Card("SH-19",it ? "Avvisare quando un pagamento non riesce" : "Tell people when a payment fails",it ? "pagamenti" : "payments","agent",it ? "Aspetta il tuo sì" : "Waiting for your yes"))),
+            new Lane("accepted",it ? "Fatte" : "Done",List.of(new Card("SH-17",it ? "Accedere con un link via email" : "Sign in with an email link",it ? "accesso" : "sign-in","agent",it ? "Unita in main" : "Merged into main"),
+                new Card("SH-16",it ? "Indirizzo di fatturazione separato" : "Separate billing address","checkout","A",it ? "Unita in main" : "Merged into main"),
+                new Card("SH-14",it ? "Conferma d’ordine in due lingue" : "Order confirmation in two languages","email","M",""))));
+        return <><div className="s-head"><b>{it ? "Negozio" : "Shop"}</b><span className="s-tab on">Board</span><span className="s-tab">{it ? "Elenco" : "List"}</span><span className="s-tab">Roadmap</span><span className="s-button">{it ? "Nuova card" : "New card"}</span></div>
+            <div className="s-lanes">{lanes.stream().map(l -> <div key={l.state()} className={"s-lane "+l.state()}><div className="s-lane-top"><i className="dot" /><b>{l.title()}</b><span>{l.cards().size()}</span></div>
+                {l.cards().stream().map(c -> <div key={c.key()} className="s-card"><span className="s-key">{c.key()}</span><b>{c.title()}</b>
+                    <span className="s-foot"><span className="s-tag">{c.tag()}</span>{c.who().isEmpty() ? null : c.who().equals("agent") ? <span className="s-face agent"><Icon name="agent" /></span> : <span className="s-face">{c.who()}</span>}</span>
+                    {c.note().isEmpty() ? null : <span className="s-note">{c.note()}</span>}</div>).toList()}</div>).toList()}</div></>;
+    }
+}

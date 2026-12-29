@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>ai.corretto</groupId><artifactId>corretto-website</artifactId><version>1.0.0</version>
+  <name>corretto.ai website</name>
+  <properties>
+    <maven.compiler.parameters>true</maven.compiler.parameters>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jx.version>0.1.0-SNAPSHOT</jx.version>
+    <teavm.version>0.16.0</teavm.version>
+    <junit.version>6.0.3</junit.version>
+  </properties>
+  <dependencyManagement><dependencies>
+    <dependency><groupId>dev.jx</groupId><artifactId>jx-bom</artifactId><version>${jx.version}</version><type>pom</type><scope>import</scope></dependency>
+    <dependency><groupId>org.junit</groupId><artifactId>junit-bom</artifactId><version>${junit.version}</version><type>pom</type><scope>import</scope></dependency>
+  </dependencies></dependencyManagement>
+  <dependencies>
+    <dependency><groupId>dev.jx</groupId><artifactId>jx-react</artifactId></dependency>
+    <dependency><groupId>org.teavm</groupId><artifactId>teavm-classlib</artifactId><version>${teavm.version}</version></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.microsoft.playwright</groupId><artifactId>playwright</artifactId><version>1.65.1</version><scope>test</scope></dependency>
+  </dependencies>
+  <build>
+    <pluginManagement><plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-clean-plugin</artifactId><version>3.4.1</version></plugin>
+    </plugins></pluginManagement>
+    <plugins>
+      <plugin><groupId>org.teavm</groupId><artifactId>teavm-maven-plugin</artifactId><version>${teavm.version}</version><executions>
+        <execution><id>application</id><goals><goal>compile</goal></goals><phase>process-classes</phase><configuration>
+          <mainClass>ai.corretto.site.Main</mainClass><!-- TeaVM would rename the imports of the React bridge. Publish.java minifies afterwards. --><minifying>false</minifying><jsModuleType>ES2015</jsModuleType>
+          <targetDirectory>${project.build.directory}/browser</targetDirectory><targetFileName>application.js</targetFileName>
+        </configuration></execution>
+        <execution><id>first-paint</id><goals><goal>compile</goal></goals><phase>process-classes</phase><configuration>
+          <mainClass>ai.corretto.site.FirstPaint</mainClass><minifying>true</minifying><jsModuleType>NONE</jsModuleType>
+          <targetDirectory>${project.build.directory}/first-paint</targetDirectory><targetFileName>theme.js</targetFileName>
+        </configuration></execution>
+      </executions>
+      <configuration><targetType>JAVASCRIPT</targetType><sourceMapsGenerated>false</sourceMapsGenerated><sourceFilesCopied>false</sourceFilesCopied></configuration></plugin>
+      <plugin><groupId>dev.jx</groupId><artifactId>jx-maven-plugin</artifactId><version>${jx.version}</version><executions>
+        <execution><id>jx-sources</id><goals><goal>generate</goal><goal>check</goal></goals></execution>
+        <execution><id>jx-browser</id><phase>process-classes</phase><goals><goal>browser</goal></goals></execution>
+      </executions></plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,17 @@
+package ai.corretto.site;
+
+import jx.*;
+
+@Component
+public final class SiteFooter {
+    public record Props(Page page) {}
+    public static View render(Props props) {
+        var copy=props.page().copy();
+        return <footer className="bottom"><div className="line">
+            <div><Brand /><p>{copy.footer()}</p></div>
+            <nav aria-label="Links"><a href={"mailto:"+Page.EMAIL}>{Page.EMAIL}</a><a href={Page.GITHUB} rel="noopener">GitHub</a>
+                <a href={props.page().italian ? "/it/privacy/" : "/privacy/"}>{copy.privacyLink()}</a><a href="/theme-notices.txt">{copy.notices()}</a></nav>
+            <p className="small-print">{copy.notAmazon()}</p>
+        </div></footer>;
+    }
+}
